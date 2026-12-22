@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sarthakchaudhary46.github.io/airbnb-orvya/sitemap.xml
