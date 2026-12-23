@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   "use strict";
 
   var doc = document.documentElement;
@@ -45,7 +45,7 @@
   var header = document.querySelector("[data-header]");
   var homeSection = document.querySelector("[data-home3d]");
   function onScroll() {
-    if (header && homeSection) header.classList.toggle("is-solid", homeSection.getBoundingClientRect().bottom < 90);
+    if (header && homeSection) header.classList.toggle("is-solid", window.scrollY > 48);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -137,23 +137,5 @@
 
     update();
   });
-  /* ---------- Why section: photo follows the highlighted row ---------- */
-  var whyImgs = document.querySelectorAll("[data-why-img]");
-  var whyItems = document.querySelectorAll("[data-why]");
-  function showWhy(n) {
-    whyImgs.forEach(function (img) { img.classList.toggle("is-active", img.getAttribute("data-why-img") === n); });
-  }
-  whyItems.forEach(function (item) {
-    item.addEventListener("mouseenter", function () { showWhy(item.getAttribute("data-why")); });
-  });
-
-  // The Why photo also follows scrolling, for touch and keyboard users.
-  if ("IntersectionObserver" in window) {
-    var whyIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) showWhy(entry.target.getAttribute("data-why"));
-      });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    whyItems.forEach(function (el) { whyIo.observe(el); });
-  }
 })();
+

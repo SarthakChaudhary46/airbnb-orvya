@@ -413,7 +413,7 @@
     document.documentElement.classList.remove("is-walking");
     others().forEach(function (el) { el.inert = false; });
     readScroll(); tNow = tGoal; need = true;
-    if (opener) opener.focus({ preventScroll: true });
+    leave();
   }
   openers.forEach(function (b) { b.addEventListener("click", openWalk); });
   walker.querySelector("[data-walk-close]").addEventListener("click", closeWalk);
@@ -502,7 +502,7 @@
       canvas.classList.add("is-on");
       setTimeout(function () { Object.keys(stills).forEach(function (k) { stills[k].remove(); }); stills = {}; }, 900);
     }).catch(function (err) {
-      failed = true; setState("failed"); if (window.console) console.warn("3D view unavailable:", err && err.message);
+      document.querySelector(".loading p").textContent="3D is unavailable in this browser. You can still view the photos."; failed = true; setState("failed"); if (window.console) console.warn("3D view unavailable:", err && err.message);
     });
     return loading;
   }
@@ -573,13 +573,10 @@
     gl.enable(gl.DEPTH_TEST);
   }
 
+  function leave(){parent.postMessage("close-tour",location.origin);}
+  document.getElementById("back").onclick=leave;
+  window.addEventListener("keydown",function(e){if(e.key==="Escape")leave();});
   readScroll();
   requestAnimationFrame(tick);
-
-  // Load once the page itself has finished. On data-saver connections the
-  // model only loads when the visitor asks to walk through it.
-  var net = navigator.connection || {};
-  if (!net.saveData && !/2g/.test(net.effectiveType || "")) {
-    if (document.readyState === "complete") load(); else addEventListener("load", function () { load(); });
-  } else setState("idle");
+  openWalk();
 })();
